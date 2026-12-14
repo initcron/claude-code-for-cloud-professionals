@@ -133,7 +133,7 @@ describes the file but does not print it, so the smallest real version was writt
 ### ch05 (R5.3, R5.5 to R5.8, R5.10, R5.11)
 - `states/kk-core/tree/`: tiny Django stand-in with `ops/` (written for the test). Seeds:
   3:15 cron calling `/opt/kk/bin/reconcile_payments.sh` (R5.6), `/etc/hosts` pin for
-  `api.payments.example` to 203.0.113.47 (R5.6), FAKE key `AKIAQ7FAKE3TEST9KEY2` (R5.7).
+  `api.payments.example` to 203.0.113.47 (R5.6), FAKE key `AKIAQ7FAKE3TEST7KEY2` (R5.7).
 - `states/cowork-sample/tree/`: three CSVs and a text stand-in for the PDF (R5.8); db1 is
   r5.xlarge in one CSV and r5.2xlarge in the invoice export.
 - `slack-export-platform.json` (R5.10), `prompts.md` (R5.1, R5.3 to R5.6). The

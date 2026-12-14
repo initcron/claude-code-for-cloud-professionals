@@ -40,7 +40,7 @@ Research (R5.3, R5.4): the `cloud-research` skill is in the final repo. Table 5.
 1. Which RabbitMQ versions does Amazon MQ support today?
 2. What are SQS FIFO throughput limits, with and without high-throughput mode?
 3. Which of these services run in ap-south-1 and ap-south-2?
-4. What does Amazon MQ cost for a small active/standby broker?
+4. What does Amazon MQ cost for a small RabbitMQ broker, single instance or cluster?
 
 /teach (R5.1) mission, after Gourav's yes for the npx install:
 > I need to decide whether KiranaKart's RabbitMQ workload can move to SQS, and what we would lose

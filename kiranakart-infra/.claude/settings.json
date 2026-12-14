@@ -8,7 +8,7 @@
       "Bash(kubectl delete *)",
       "Bash(aws iam *)",
       "Bash(aws * delete-*)",
-      "Read(./.env)",
+      "Read(./**/.env)",
       "Read(./**/*.tfvars)",
       "Edit(.checkov.yaml)",
       "Edit(.tflint.hcl)",

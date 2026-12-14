@@ -77,7 +77,7 @@ repo), the full final repo when neither exists; then `overlay/` (files added on 
 - Nothing installs by surprise: `cc.sh` blocks brew, npm, npx, pip, uvx, docker, kind and
   `claude mcp`, and loads no MCP servers (`--strict-mcp-config`) unless you set
   `CCBOOK_ALLOW_MCP=1`. The repo's `.mcp.json` is therefore inert in these runs.
-- Secrets in this repo are fake (`AKIAQ7FAKE3TEST9KEY2`, `dummy-value-for-test`) and the
+- Secrets in this repo are fake (`AKIAQ7FAKE3TEST7KEY2`, `dummy-value-for-test`) and the
   account ID is always 111122223333.
 
 ## Verification status
