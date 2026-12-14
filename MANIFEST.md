@@ -87,7 +87,7 @@ describes the file but does not print it, so the smallest real version was writt
   screen. `prompts.md` counts lines instead; consider the same in the chapter.
 - ch10: Priya's Claude Data prompt is in the Doc, not the 12 Dec md, so it is not here.
 - ch10 data check: November 2026 untagged share in the FOCUS file is 31.4%, matching the
-  chapter's 31%.
+  chapter's 31%; Nov is +38.0% on Sep (rebuilt 14 Dec 2026, see chapters/ch10/reference-totals.md).
 
 ## Per chapter
 
@@ -163,8 +163,12 @@ describes the file but does not print it, so the smallest real version was writt
   module: CKV_AWS_24 (SSH), CKV_AWS_62, CKV_AWS_63, CKV_AWS_355, CKV2_AWS_40,
   CKV_AWS_286 to 290 ("*" policy), CKV2_AWS_6, CKV_AWS_145, CKV_AWS_21, CKV_AWS_18 (bucket).
   V7.4: `checkov -d . --compact --quiet` works as printed in 3.4.15; add `--skip-download`
-  offline. `gitleaks dir .` and tflint not run (not installed). ecs and aurora modules not
-  built: the chapter only names them.
+  offline. `gitleaks dir .` and tflint not run (not installed). Second pass (14 Dec 2026):
+  `modules/ecs_service` (registry ECS cluster and ALB pinned by commit, plain Fargate
+  services and worker) and `modules/aurora` (plain Aurora MySQL, kk-data KMS, deletion
+  protection) were built, wired in `compute.tf` and `database.tf`, tested in
+  `tests/ecs_service.tftest.hcl` and `tests/aurora.tftest.hcl`; `docs/smoke-contract.md`
+  names /healthz, the order message and the smoke table. `modules/sqs` gained `queue_arn`.
 
 ### ch08 (R8.1 to R8.4)
 - `sample-plan/`: a real `plan.json` made offline from `main.tf` (v=2) and a hand-made
@@ -187,10 +191,11 @@ describes the file but does not print it, so the smallest real version was writt
 - Not testable here: everything that needs the sandbox, kind or Remote Control.
 
 ### ch10 (R10.1, R10.2, R10.4, R10.6, R10.7)
-- `data/kiranakart-focus-12m.csv` (copied unchanged), `chapters/ch10/focus_totals.py`
+- `data/kiranakart-focus-12m.csv` (built by `data/make-focus.py`, seeded), `chapters/ch10/focus_totals.py`,
+  `ref.py`, `reference-totals.md`
   (written for the test: reference totals for R10.2 and R10.4), `prompts.md`,
   `cost-review` skill (printed).
-- Checked: totals script runs (12 months, 15,336.52 USD; Nov 2026 31.4% untagged).
+- Checked: totals script runs (12 months, 32,791.58 USD; Nov 2026 3,539.19, 31.4% untagged).
 - Not testable here: billing profile, Cowork, BigQuery, Claude Data.
 
 ### ch11 (R11.1, R11.2)

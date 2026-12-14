@@ -1,6 +1,7 @@
 # modules/sqs: written for the companion repo. Chapter 7 names "SQS and its
 # dead-letter queue" as one of the four module lanes; the chapter prints no code.
 terraform {
+  required_version = ">= 1.7"
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
@@ -35,3 +36,4 @@ resource "aws_sqs_queue" "this" {
 }
 output "queue_url" { value = aws_sqs_queue.this.url }
 output "dlq_arn" { value = aws_sqs_queue.dlq.arn }
+output "queue_arn" { value = aws_sqs_queue.this.arn }
