@@ -28,6 +28,7 @@ You need Claude Code, Terraform 1.7 or later, git, jq and bash.
 git clone https://github.com/initcron/claude-code-for-cloud-professionals.git ~/ccbook
 cd ~/ccbook
 bash tools/test-hooks.sh                # no Claude, no cloud: should end "0 mismatched"
+(cd kiranakart-infra && tflint --init)   # once per machine, or the chapter 7 gate fails
 ```
 
 Then, per chapter:
@@ -86,7 +87,7 @@ repo), the full final repo when neither exists; then `overlay/` (files added on 
 |---|---|---|
 | Hooks (`tools/test-hooks.sh`) | 47 of 47 pass | macOS, BSD grep 2.6.0, Terraform 1.14.8 |
 | 2 | Verified, 14 December 2026 | Claude Code 2.1.332, claude-sonnet-5-5, Terraform 1.14.8, AWS provider 5.100.0 |
-| 1, 3 to 12 | Local checks run, 14 December 2026: prompts, hooks, fixtures and offline tests. Steps that need a cloud account, a cluster, an MCP server or an install are still pending | Claude Code 2.1.332, claude-sonnet-5-5 |
+| 1, 3 to 12 | Local checks, kind clusters, the Agent SDK and documentation MCP servers run, 14 December 2026. Steps that need an AWS account, GitHub Actions or a desktop app are still pending | Claude Code 2.1.332, claude-sonnet-5-5 |
 
 ## Licence
 

@@ -2,6 +2,29 @@
 
 All notable changes to this repository are recorded here. Versions follow semantic versioning.
 
+## [0.3.0] - 2026-12-14
+
+Second verification pass: installs, kind clusters and documentation MCP servers.
+
+### Added
+- `modules/ecs_service` (ALB on 443, Fargate web and worker services) and `modules/aurora`
+  (Aurora MySQL, KMS, deletion protection), wired from `compute.tf` and `database.tf`,
+  with mock-provider tests. `docs/smoke-contract.md` names what smoke tests may rely on.
+- `data/make-focus.py`: a seeded generator for the chapter 10 cost file, and
+  `chapters/ch10/reference-totals.md` with the totals the chapter quotes.
+- `docs/calm/`: a CALM architecture and pattern for option B that pass `calm validate`.
+
+### Changed
+- The chapter 10 cost file is rebuilt so the data tells the chapter's story: six old
+  boxes, November 38% above September, a rollback box at about 12 dollars a day.
+- `.checkov.yaml` records two reviewed skips (replication, event notifications);
+  `tflint` and `checkov` are now clean, so the harness gate passes on a clean tree.
+- Chapter 6 options prompt names Aurora MySQL and SQS for the containers option.
+
+### Fixed
+- `tools/cc.sh` failed on macOS bash 3.2 when MCP servers were enabled.
+- `agent/sample-report.json` named a security group the drift plan does not have.
+
 ## [0.2.0] - 2026-12-14
 
 First verification pass over all twelve chapters (Claude Code 2.1.332, claude-sonnet-5-5).
