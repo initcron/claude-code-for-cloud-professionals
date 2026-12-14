@@ -17,3 +17,10 @@ claude plugin marketplace add ./kirana-internal
 claude plugin install kk-baseline@kirana-internal
 claude plugin marketplace add ./other-marketplace   # expect: blocked under managed settings
 ```
+
+Source-object variants (added in the verification pass, current docs checked 14 Dec 2026):
+- `managed-settings.sources.json`: the test file with `strictKnownMarketplaces` as a `directory`
+  source object pointing at `/Users/Shared/ccbook-ch11/kirana-internal` (use for a scratch-user test).
+- `managed-settings.book.json`: the chapter's JSON with the github source object and two extra deny rules.
+- The audit hook logs to `$KK_AUDIT_LOG`, else `<project>/.kk-audit/audit.jsonl`. It never writes to `~/.claude`.
+- Hook scripts must be executable (`chmod +x`); a hook that can't run is skipped, not a block.

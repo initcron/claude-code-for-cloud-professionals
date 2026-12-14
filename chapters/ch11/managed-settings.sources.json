@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env*)",
+      "Read(~/.aws/credentials)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(kubectl delete*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "allowManagedPermissionRulesOnly": false,
+  "strictKnownMarketplaces": [
+    {
+      "source": "directory",
+      "path": "/Users/Shared/ccbook-ch11/kirana-internal"
+    }
+  ],
+  "allowedMcpServers": [
+    {
+      "serverName": "aws-readonly"
+    },
+    {
+      "serverName": "terraform"
+    },
+    {
+      "serverName": "grafana"
+    }
+  ],
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel.internal.kiranakart.example"
+  }
+}

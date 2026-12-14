@@ -10,11 +10,22 @@
     "disableBypassPermissionsMode": "disable"
   },
   "allowManagedPermissionRulesOnly": false,
-  "strictKnownMarketplaces": ["kirana-internal"],
+  "strictKnownMarketplaces": [
+    {
+      "source": "github",
+      "repo": "kiranakart/claude-plugins"
+    }
+  ],
   "allowedMcpServers": [
-    { "serverName": "aws-readonly" },
-    { "serverName": "terraform" },
-    { "serverName": "grafana" }
+    {
+      "serverName": "aws-readonly"
+    },
+    {
+      "serverName": "terraform"
+    },
+    {
+      "serverName": "grafana"
+    }
   ],
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
