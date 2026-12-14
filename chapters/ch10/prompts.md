@@ -1,10 +1,12 @@
 # Chapter 10 prompts and data
 
 - `../../data/kiranakart-focus-12m.csv`: the synthetic FOCUS file (12 months, Dec 2025 to
-  Nov 2026, migration on 6 Oct 2026). Copied in unchanged; `gen_focus.py` made it.
-- `focus_totals.py`: reference totals to check a dashboard or workbook against. From the
-  build run: 12-month total 15,336.52 USD; November 2026 is 2,577.73 USD with 31.4% untagged,
-  which matches the chapter's "31% of November's spend had no team or service tag".
+  Nov 2026, migration on 6 Oct 2026). Rebuilt 14 Dec 2026 by `../../data/make-focus.py`
+  (seeded; rerun it to get the same bytes).
+- `focus_totals.py`: reference totals to check a dashboard or workbook against. 12-month total 32,791.58 USD; November 2026 is 3,539.19 USD with 31.4% untagged,
+  which matches the chapter's "31% of November's spend had no team or service tag", and is
+  38.0% above September (2,565.02). All reference numbers: `reference-totals.md`; `ref.py`
+  recomputes them.
 - Skills: `cost-review` (new) and `plan-review` (with the Cost section) in the final repo.
 
 R10.1, billing profile, sandbox:
@@ -17,7 +19,7 @@ R10.4: load the FOCUS CSV into a BigQuery sandbox (dataset kk_focus, table focus
 schema auto-detect), connect it to Claude Data and use Priya's prompt (verbatim from the chapter):
 > Monthly cost by service and by team for the last twelve months, untagged spend as its own line, and NAT gateway data processing called out separately.
 
-Check query for the NAT chart (expect Oct 636.80, Nov 573.90; the file total is 15,336.52):
+Check query for the NAT chart (expect Oct 270.36, Nov 250.42, hours plus data processing; add `AND x_UsageType LIKE '%Bytes'` for data processing alone: Oct 235.42, Nov 210.10; the file total is 32,791.58):
 ```sql
 SELECT SUBSTR(CAST(BillingPeriodStart AS STRING),1,7) AS m, ROUND(SUM(BilledCost),2) AS nat_usd
 FROM kk_focus.focus_12m WHERE x_UsageType LIKE '%NatGateway%' GROUP BY m ORDER BY m

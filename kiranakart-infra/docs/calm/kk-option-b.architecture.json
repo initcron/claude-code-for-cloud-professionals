@@ -1,0 +1,135 @@
+{
+    "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+    "unique-id": "kk-option-b",
+    "name": "KiranaKart Option B",
+    "description": "KiranaKart checkout architecture, option B: an ALB fronts ECS Fargate web tasks, which publish order events to SQS for ECS Fargate workers to process against Aurora MySQL and the external payment gateway.",
+    "metadata": [
+        {
+            "version": "1.0.0",
+            "option": "B",
+            "compute": "ECS Fargate"
+        }
+    ],
+    "nodes": [
+        {
+            "unique-id": "checkout-alb",
+            "node-type": "network",
+            "name": "Checkout ALB",
+            "description": "Application Load Balancer receiving checkout traffic and routing it to the web service"
+        },
+        {
+            "unique-id": "web-service",
+            "node-type": "service",
+            "name": "Web Service (ECS Fargate)",
+            "description": "ECS Fargate service handling checkout requests and emitting order events"
+        },
+        {
+            "unique-id": "worker-service",
+            "node-type": "service",
+            "name": "Worker Service (ECS Fargate)",
+            "description": "ECS Fargate service consuming order events and completing orders and payments"
+        },
+        {
+            "unique-id": "order-events-queue",
+            "node-type": "service",
+            "name": "Order Events Queue (SQS)",
+            "description": "SQS queue carrying order events from the web service to the worker service"
+        },
+        {
+            "unique-id": "aurora-mysql",
+            "node-type": "database",
+            "name": "Aurora MySQL",
+            "description": "Aurora MySQL cluster storing order and checkout data"
+        },
+        {
+            "unique-id": "payment-gateway",
+            "node-type": "system",
+            "name": "External Payment Gateway",
+            "description": "Third-party payment gateway outside the KiranaKart boundary that authorises and captures payments"
+        },
+        {
+            "unique-id": "platform-agent-identity",
+            "node-type": "actor",
+            "name": "Platform Agent Identity",
+            "description": "Identity under which the platform agent acts on the web and worker services"
+        }
+    ],
+    "relationships": [
+        {
+            "unique-id": "alb-to-web",
+            "description": "Forwards checkout requests to",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "checkout-alb" },
+                    "destination": { "node": "web-service" }
+                }
+            },
+            "protocol": "HTTPS"
+        },
+        {
+            "unique-id": "web-to-queue",
+            "description": "Publishes order events to",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "web-service" },
+                    "destination": { "node": "order-events-queue" }
+                }
+            },
+            "protocol": "HTTPS"
+        },
+        {
+            "unique-id": "worker-to-queue",
+            "description": "Consumes order events from",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "worker-service" },
+                    "destination": { "node": "order-events-queue" }
+                }
+            },
+            "protocol": "HTTPS"
+        },
+        {
+            "unique-id": "web-to-aurora",
+            "description": "Reads and writes order data in",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "web-service" },
+                    "destination": { "node": "aurora-mysql" }
+                }
+            },
+            "protocol": "JDBC"
+        },
+        {
+            "unique-id": "worker-to-aurora",
+            "description": "Reads and writes order data in",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "worker-service" },
+                    "destination": { "node": "aurora-mysql" }
+                }
+            },
+            "protocol": "JDBC"
+        },
+        {
+            "unique-id": "worker-to-payment-gateway",
+            "description": "Requests payment authorisation and capture from",
+            "relationship-type": {
+                "connects": {
+                    "source": { "node": "worker-service" },
+                    "destination": { "node": "payment-gateway" }
+                }
+            },
+            "protocol": "HTTPS"
+        },
+        {
+            "unique-id": "platform-agent-interacts",
+            "description": "Operates and acts on the services using its identity",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "platform-agent-identity",
+                    "nodes": ["web-service", "worker-service"]
+                }
+            }
+        }
+    ]
+}

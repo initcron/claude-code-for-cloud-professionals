@@ -11,7 +11,7 @@ Options (R6.1), plan mode:
 ```text
 Read docs/assessment/kk-core.md, including the requirements table and open questions.
 Propose three architectures for moving kk-core to AWS that a reasonable architect
-could defend. They must differ in kind, not just in instance sizes.
+could defend. They must differ in kind, not just in instance sizes. For the containers option, use Aurora MySQL and SQS, which the team already runs.
 For each:
 - one paragraph on the shape
 - which requirements it meets well, and which it meets badly

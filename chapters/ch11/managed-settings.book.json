@@ -1,9 +1,9 @@
 {
   "permissions": {
     "deny": [
-      "Read(**/.env*)",
+      "Read(//**/.env*)",
       "Read(~/.aws/credentials)",
-      "Read(**/*.pem)",
+      "Read(//**/*.pem)",
       "Bash(terraform apply*)",
       "Bash(terraform destroy*)",
       "Bash(aws * delete-*)",
@@ -13,13 +13,33 @@
   },
   "allowManagedPermissionRulesOnly": false,
   "strictKnownMarketplaces": [
-    { "source": "github", "repo": "kiranakart/claude-plugins" }
+    {
+      "source": "github",
+      "repo": "kiranakart/claude-plugins"
+    }
   ],
+  "extraKnownMarketplaces": {
+    "kirana-internal": {
+      "source": {
+        "source": "github",
+        "repo": "kiranakart/claude-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "kk-baseline@kirana-internal": true
+  },
   "allowManagedMcpServersOnly": true,
   "allowedMcpServers": [
-    { "serverName": "aws-readonly" },
-    { "serverName": "terraform" },
-    { "serverName": "grafana" }
+    {
+      "serverName": "aws-readonly"
+    },
+    {
+      "serverName": "terraform"
+    },
+    {
+      "serverName": "grafana"
+    }
   ],
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",

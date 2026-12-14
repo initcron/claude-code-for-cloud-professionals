@@ -1,0 +1,97 @@
+{
+    "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+    "$id": "https://patterns.kiranakart.example/kk-option-b.pattern.json",
+    "title": "KiranaKart Option B Pattern",
+    "description": "Requires the checkout ALB, ECS Fargate web and worker services, SQS order events queue, Aurora MySQL, external payment gateway and platform agent identity.",
+    "type": "object",
+    "properties": {
+        "nodes": {
+            "type": "array",
+            "minItems": 7,
+            "prefixItems": [
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "checkout-alb" },
+                        "node-type": { "const": "network" },
+                        "name": { "const": "Checkout ALB" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "web-service" },
+                        "node-type": { "const": "service" },
+                        "name": { "const": "Web Service (ECS Fargate)" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "worker-service" },
+                        "node-type": { "const": "service" },
+                        "name": { "const": "Worker Service (ECS Fargate)" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "order-events-queue" },
+                        "node-type": { "const": "service" },
+                        "name": { "const": "Order Events Queue (SQS)" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "aurora-mysql" },
+                        "node-type": { "const": "database" },
+                        "name": { "const": "Aurora MySQL" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "payment-gateway" },
+                        "node-type": { "const": "system" },
+                        "name": { "const": "External Payment Gateway" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.3/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": { "const": "platform-agent-identity" },
+                        "node-type": { "const": "actor" },
+                        "name": { "const": "Platform Agent Identity" },
+                        "description": { "type": "string" }
+                    },
+                    "required": ["description"]
+                }
+            ]
+        },
+        "relationships": {
+            "type": "array",
+            "minItems": 1
+        }
+    },
+    "required": ["nodes", "relationships"]
+}

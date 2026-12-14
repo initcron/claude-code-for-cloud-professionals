@@ -3,10 +3,10 @@
   "drift": [
     {
       "workspace": "staging",
-      "resource": "aws_security_group.kk_core_web",
+      "resource": "aws_security_group.web",
       "change": "ingress rule tcp/22 from 0.0.0.0/0 exists in AWS, not in Git",
       "severity": "high",
-      "evidence": "~ resource \"aws_security_group\" \"kk_core_web\" { ~ ingress = [ - { from_port = 22, cidr_blocks = [\"0.0.0.0/0\"] } ] }"
+      "evidence": "~ resource \"aws_security_group\" \"web\" { ~ ingress = [ - { from_port = 22, cidr_blocks = [\"0.0.0.0/0\"] } ] }"
     }
   ],
   "cost": [],
