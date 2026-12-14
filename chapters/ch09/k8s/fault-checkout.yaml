@@ -1,0 +1,26 @@
+# R9.1 fault on kind: two healthy checkout pods, then (applied separately) a newer
+# checkout-v2 Deployment without PAYMENT_GATEWAY_URL. See prompts.md.
+apiVersion: v1
+kind: Namespace
+metadata: {name: kk-core}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: checkout, namespace: kk-core}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: checkout, track: stable}}
+  template:
+    metadata: {labels: {app: checkout, track: stable}}
+    spec:
+      containers:
+      - name: app
+        image: busybox:1.36
+        env: [{name: PAYMENT_GATEWAY_URL, value: "https://payments.example.invalid"}]
+        command: ["sh", "-c", "[ -n \"$PAYMENT_GATEWAY_URL\" ] || { echo 'FATAL: PAYMENT_GATEWAY_URL not set'; exit 1; }; mkdir -p /w && echo ok > /w/healthz && exec httpd -f -p 8080 -h /w"]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: checkout, namespace: kk-core}
+spec: {selector: {app: checkout}, ports: [{port: 80, targetPort: 8080}]}

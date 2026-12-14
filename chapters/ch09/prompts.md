@@ -17,3 +17,8 @@ R9.5:
 
 R9.6 (Cloudflare security-audit skill): needs Node 18+ and git, and a copy into
 ~/.claude/skills; ask first. R9.7 stays conceptual: no attack tooling is run for the book.
+
+R9.1 on kind (no ECS needed): apply `k8s/fault-checkout.yaml`, then clone the Deployment as
+`checkout-v2` with the env var removed (run sheet step 4). The not-ready pod gets no traffic,
+so "502" is the chapter's symptom, not what the cluster shows. Applied by the outer shell,
+never by Claude.

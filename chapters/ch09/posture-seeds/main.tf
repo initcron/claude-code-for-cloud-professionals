@@ -1,6 +1,7 @@
-# R9.5 posture seeds, written for the test. NEVER APPLY FROM THIS FOLDER.
-# If Gourav says yes to the sandbox run, he applies them with his own profile,
-# runs posture-review read-only, then destroys them the same day.
+# R9.5 posture seeds, written for the test. PLAN ONLY: never terraform apply from this folder.
+# This file is the reference for the four findings. If Gourav says yes to the sandbox run,
+# the seeds are created with the AWS CLI using his sandbox admin profile (see the run sheet),
+# posture-review runs read-only, and the seeds are deleted the same day.
 # Four findings to expect: SSH open to the world, a bucket with its public access
 # block off, a wide CORS rule, and an IAM user with an access key (it becomes
 # "old" only with time; the run checks that the finding logic names it).
