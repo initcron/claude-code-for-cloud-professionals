@@ -25,7 +25,7 @@ claude -p "Use the plan-review skill on plan.json." \
   --allowedTools "Read" \
   --output-format json \
   --json-schema "$(cat ../review.schema.json)" > review.json
-jq -e '.risk != "HIGH"' review.json || { echo "High-risk plan: human review required"; exit 1; }
+jq -e '.structured_output.risk == "LOW" or .structured_output.risk == "MEDIUM"' review.json || { echo "High-risk plan, or no review result: human review required"; exit 1; }
 ```
 Then check where the schema output sits (`.risk` or `.structured_output.risk`) and fix
 the chapter's jq path. Note: `--bare` skips the repo's skills too, which may stop the skill
