@@ -18,7 +18,8 @@ READ_ONLY_TOOLS = ["Read", "Grep", "Glob", "Bash"]
 async def bash_guard(input_data, tool_use_id, context):
     cmd = input_data["tool_input"].get("command", "")
     allowed = ("terraform plan", "terraform show", "terraform workspace list",
-               "aws ce get-cost-and-usage", "jq ")
+               "aws ce get-cost-and-usage", "aws cloudtrail lookup-events",
+               "aws ec2 describe-", "aws s3api list-", "aws s3api get-", "jq ")
     if not cmd.startswith(allowed):
         return {"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
@@ -64,6 +65,8 @@ def draft_prs(report):
     # Step 7 runs in plain Python after the agent session, so the model never sees
     # the GitHub token. This stub only prints what it would open.
     for d in report["drift"]:
+        if d.get("severity") == "info":
+            continue  # "no drift" notes are not pull requests
         print(f"DRAFT PR (not opened): fix drift in {d['resource']} ({d['workspace']})\n  evidence: {d['evidence'][:120]}")
 
 async def run(plans):

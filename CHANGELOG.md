@@ -5,6 +5,7 @@ All notable changes to this repository are recorded here. Versions follow semant
 ## [Unreleased]
 
 ### Fixed
+- `agent/watchdog.py`: the Bash guard now allows the read-only `aws ec2 describe-`, `aws s3api list-`/`get-` and `aws cloudtrail lookup-events` calls the posture checks make (with only `aws ce` allowed, the agent reported them as not run), and the PR stub skips `info` items.
 - ch10 `prompts.md`: the cost-by-tag prompt names the `kk-agent-billing` profile. As printed ("the billing profile") Claude guessed a profile called `billing` and stopped.
 
 ## [0.3.0] - 2026-12-14
