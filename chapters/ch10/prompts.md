@@ -10,7 +10,7 @@
 - Skills: `cost-review` (new) and `plan-review` (with the Cost section) in the final repo.
 
 R10.1, billing profile, sandbox:
-> Using the billing profile, show cost by the team tag for the last 30 days. Report the untagged share and propose tags. Don't apply anything.
+> Using the kk-agent-billing profile, show cost by the team tag for the last 30 days. Report the untagged share and propose tags. Don't apply anything.
 
 R10.2: give Cowork exported Cost Explorer CSVs and ask for a workbook with one sheet per
 finding, the source query and visible formulas. Check totals against the export.

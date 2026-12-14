@@ -2,6 +2,11 @@
 
 All notable changes to this repository are recorded here. Versions follow semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+- ch10 `prompts.md`: the cost-by-tag prompt names the `kk-agent-billing` profile. As printed ("the billing profile") Claude guessed a profile called `billing` and stopped.
+
 ## [0.3.0] - 2026-12-14
 
 Second verification pass: installs, kind clusters and documentation MCP servers.
