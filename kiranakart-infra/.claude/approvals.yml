@@ -1,0 +1,7 @@
+# .claude/approvals.yml (illustrative)
+rules:
+  - match: { paths: ["docs/**", "*.md"] }
+    allow_claude_approval: true
+  - match: { paths: ["modules/**", "envs/**", ".github/workflows/**", ".claude/**"] }
+    allow_claude_approval: false
+    require_human_reviewers: 1

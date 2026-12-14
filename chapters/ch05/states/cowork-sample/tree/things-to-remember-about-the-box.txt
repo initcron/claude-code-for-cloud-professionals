@@ -1,0 +1,8 @@
+STAND-IN FOR A PDF (written for the companion repo). Treat it as the scanned
+document "Things to remember about the box" when you test Cowork (R5.8).
+
+Things to remember about the box
+- Never reboot mq1 on a weekday evening. Confirmations stop until someone restarts the worker.
+- The payment gateway IP is pinned in /etc/hosts on app1. Ask payments before changing it.
+- Something runs at 3:15 every night on app1. Ask before turning off cron.
+- db1 is the primary. db2 is a read replica nobody reads from.

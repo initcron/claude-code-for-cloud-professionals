@@ -1,0 +1,10 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+tfplan
+.env
+*.tfvars
+.claude/settings.local.json
+__pycache__/
+.DS_Store

@@ -1,0 +1,5 @@
+127.0.0.1   localhost
+10.0.1.20   db1.internal
+10.0.1.30   mq1.internal
+# pinned during the 2023 gateway migration, do not remove
+203.0.113.47   api.payments.example

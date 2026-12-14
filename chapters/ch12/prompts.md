@@ -1,0 +1,25 @@
+# Chapter 12 files
+
+The watchdog code lives in the final repo: `kiranakart-infra/agent/`.
+- `minimal.py`: the chapter's smallest program, verbatim (R12.1). Edit `cwd` first.
+- `watchdog.py`: the chapter's options block and Bash guard verbatim, plus the glue written
+  for the test: kill switch (env var standing in for the SSM parameter), schema check,
+  ten-line summary, draft-PR stub that prints instead of calling GitHub (R12.2).
+- `report.schema.json`: REPORT_SCHEMA from the chapter. `sample-report.json`: a report
+  with one drift item that validates. `test_watchdog.py`: offline tests (no model call).
+- `watchdog/prompt.md` (written for the test) and `watchdog/lessons.md` (the chapter's
+  three lessons).
+
+`drift-sample/` here: a REAL plan JSON (`staging.json`) made offline, showing one
+security group rule (tcp/22 from 0.0.0.0/0) that exists in state but not in code: the
+"rule added by hand" drift of R12.2. `make-plan.sh` regenerates it with no AWS call.
+
+R12.1 (costs a Sonnet call; needs `pip install claude-agent-sdk` on the Mac, ask first):
+```bash
+cd ~/ccbook-verify/ch12/kiranakart-infra
+sed -i '' 's#/work/kk-infra#'"$PWD"'#' agent/minimal.py
+python3 agent/minimal.py
+```
+R12.2 offline part: `python3 agent/watchdog.py --offline agent/sample-report.json`.
+R12.2 live part: `KK_INFRA_DIR=$PWD python3 agent/watchdog.py ../drift-sample/staging.json`
+(copy `drift-sample/staging.json` into the repo first, since the agent's cwd is the repo).

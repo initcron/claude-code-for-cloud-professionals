@@ -1,0 +1,14 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "Plan review complete.",
+  "structured_output": {
+    "risk": "HIGH",
+    "deletes": ["aws_db_subnet_group.orders (replace: name)"],
+    "iam_changes": ["aws_iam_policy.app: s3:GetObject on one bucket -> * on *"],
+    "public_exposure": ["aws_security_group.web: 443 from 10.40.0.0/16 -> 0.0.0.0/0"],
+    "unexpected": [],
+    "reason": "A replace of a data resource, an IAM wildcard and a world-open rule."
+  }
+}

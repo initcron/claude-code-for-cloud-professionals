@@ -1,0 +1,19 @@
+# Chapter 11 files
+
+- `managed-settings.json` (R11.1): the chapter's file, verbatim and illustrative (V11
+  marker still open). Known gap to check: current docs describe `strictKnownMarketplaces`
+  entries as marketplace source objects, not bare names; the chapter prints a name.
+  Place it only on a TEST Mac: `/Library/Application Support/ClaudeCode/managed-settings.json`
+  (needs admin rights; ask first). Then `/status`, try a user-level allow against a managed
+  deny, try `--permission-mode bypassPermissions`.
+- `kirana-internal/` (R11.2): a minimal private marketplace with one plugin, `kk-baseline`,
+  holding the evidence skill, the chapter 4 apply hook and a test audit hook.
+- `other-marketplace/`: a second marketplace that `strictKnownMarketplaces` should block.
+- `pull_request_template.md`: the chapter's three evidence questions.
+
+R11.2 on a test machine (each step changes Claude config; ask first):
+```bash
+claude plugin marketplace add ./kirana-internal
+claude plugin install kk-baseline@kirana-internal
+claude plugin marketplace add ./other-marketplace   # expect: blocked under managed settings
+```

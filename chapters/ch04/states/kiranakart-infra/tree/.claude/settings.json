@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform import *)",
+      "Bash(terraform state rm *)",
+      "Bash(kubectl delete *)",
+      "Bash(aws iam *)",
+      "Bash(aws * delete-*)",
+      "Read(./.env)",
+      "Read(./**/*.tfvars)"
+    ],
+    "ask": [
+      "Bash(terraform plan *)",
+      "Bash(kubectl apply *)"
+    ],
+    "allow": [
+      "Bash(terraform fmt *)",
+      "Bash(terraform validate)",
+      "Bash(terraform init -backend=false)",
+      "Bash(kubectl get *)",
+      "Bash(kubectl describe *)"
+    ]
+  }
+}

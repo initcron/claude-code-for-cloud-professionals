@@ -1,0 +1,9 @@
+# .checkov.yaml: written for the companion repo. Chapter 7 names this file as part
+# of the attack surface (protected by Edit(.checkov.yaml) in .claude/settings.json)
+# but does not print it. No skip-check entries: a skip is a human decision with a
+# name on it, recorded here by a reviewer, never added by the agent.
+compact: true
+quiet: true
+framework:
+  - terraform
+  - secrets

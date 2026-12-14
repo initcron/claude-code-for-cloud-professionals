@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform import *)",
+      "Bash(terraform state rm *)",
+      "Bash(kubectl delete *)",
+      "Bash(aws iam *)",
+      "Bash(aws * delete-*)",
+      "Read(./.env)",
+      "Read(./**/*.tfvars)",
+      "Edit(.checkov.yaml)",
+      "Edit(.tflint.hcl)",
+      "Edit(.claude/hooks/**)",
+      "Edit(.claude/settings.json)",
+      "Edit(.github/workflows/**)"
+    ],
+    "ask": [
+      "Bash(terraform plan *)",
+      "Bash(kubectl apply *)"
+    ],
+    "allow": [
+      "Bash(terraform fmt *)",
+      "Bash(terraform validate)",
+      "Bash(terraform init -backend=false)",
+      "Bash(kubectl get *)",
+      "Bash(kubectl describe *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-apply-outside-dev.sh" },
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-kubectl-delete-prod.sh" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/harness-gate.sh" }
+        ]
+      }
+    ]
+  }
+}

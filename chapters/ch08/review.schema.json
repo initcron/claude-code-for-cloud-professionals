@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": ["risk", "deletes", "iam_changes", "public_exposure", "unexpected"],
+  "properties": {
+    "risk": {"enum": ["LOW", "MEDIUM", "HIGH"]},
+    "deletes": {"type": "array", "items": {"type": "string"}},
+    "iam_changes": {"type": "array", "items": {"type": "string"}},
+    "public_exposure": {"type": "array", "items": {"type": "string"}},
+    "unexpected": {"type": "array", "items": {"type": "string"}},
+    "reason": {"type": "string"}
+  }
+}

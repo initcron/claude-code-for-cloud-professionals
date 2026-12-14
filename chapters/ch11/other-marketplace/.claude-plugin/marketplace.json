@@ -1,0 +1,7 @@
+{
+  "name": "other-marketplace",
+  "owner": { "name": "Not approved" },
+  "plugins": [
+    { "name": "hello", "source": "./plugins/hello", "description": "Test plugin that strictKnownMarketplaces should block", "version": "0.0.1" }
+  ]
+}

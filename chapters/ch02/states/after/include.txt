@@ -1,0 +1,9 @@
+versions.tf
+logging.tf
+storage.tf
+modules/s3_bucket
+.gitignore
+CLAUDE.md
+.claude/rules/terraform.md
+.claude/skills/kk-new-bucket
+docs/retention.md

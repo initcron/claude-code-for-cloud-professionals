@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AgentPathIsReadOnly",
+      "Effect": "Deny",
+      "NotAction": [
+        "*:Describe*",
+        "*:Get*",
+        "*:List*",
+        "cloudtrail:LookupEvents"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": { "aws:ViaAWSMCPService": "true" }
+      }
+    }
+  ]
+}

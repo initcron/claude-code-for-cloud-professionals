@@ -1,0 +1,5 @@
+date,service,minutes_down,cause,logged_by
+2026-01-14,checkout,42,db1 disk full,Maya
+2026-03-02,checkout,15,payment gateway timeout,Maya
+2026-06-21,confirmations,180,rabbitmq stopped after reboot,Arjun
+2026-10-24,checkout,25,Diwali traffic spike,Maya

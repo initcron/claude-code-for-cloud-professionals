@@ -1,0 +1,12 @@
+{
+  "name": "kirana-internal",
+  "owner": { "name": "KiranaKart platform team" },
+  "plugins": [
+    {
+      "name": "kk-baseline",
+      "source": "./plugins/kk-baseline",
+      "description": "Chapter 4 guardrail hook, an audit hook and the evidence skill (minimal test version)",
+      "version": "0.1.0"
+    }
+  ]
+}

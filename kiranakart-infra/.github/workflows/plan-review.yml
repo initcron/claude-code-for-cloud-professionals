@@ -1,0 +1,78 @@
+# Written for the companion repo from chapter 8's description (the chapter prints
+# the claude -p step and the jq gate, not the workflow). Illustrative: never run
+# against a real account until marker R8.2 is done.
+# Before use: pin every third-party action to a full commit SHA (chapter 8
+# guardrail box); the tags below are placeholders for that.
+name: plan-review
+on:
+  pull_request:
+    paths: ["**.tf", ".github/workflows/plan-review.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository  # no forks
+    permissions:
+      contents: read
+      id-token: write   # OIDC, no stored AWS keys
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/kk-ci-plan
+          aws-region: ap-south-1
+      - run: terraform init -input=false
+      - run: terraform plan -input=false -var region=ap-south-1 -var env=staging -out=tfplan
+      - run: terraform show -json tfplan > plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+
+  review:
+    needs: plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read     # no id-token: the Claude step gets no AWS role at all
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Claude plan review (typed step)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude -p "Use the plan-review skill on plan.json." \
+            --bare \
+            --permission-mode dontAsk \
+            --allowedTools "Read" \
+            --output-format json \
+            --json-schema '{
+              "type": "object",
+              "required": ["risk", "deletes", "iam_changes", "public_exposure", "unexpected"],
+              "properties": {
+                "risk": {"enum": ["LOW", "MEDIUM", "HIGH"]},
+                "deletes": {"type": "array", "items": {"type": "string"}},
+                "iam_changes": {"type": "array", "items": {"type": "string"}},
+                "public_exposure": {"type": "array", "items": {"type": "string"}},
+                "unexpected": {"type": "array", "items": {"type": "string"}},
+                "reason": {"type": "string"}
+              }
+            }' > review.json
+      - name: Gate on risk
+        # Chapter 8 prints: jq -e '.risk != "HIGH"' review.json
+        # The CLI wraps schema output in a JSON envelope; the Agent SDK names the
+        # field structured_output. Confirm the path in marker R8.2.
+        run: |
+          jq -e '.structured_output.risk != "HIGH"' review.json || { echo "High-risk plan: human review required"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review
+          path: review.json

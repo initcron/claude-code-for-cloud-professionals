@@ -1,0 +1,6 @@
+[
+  {"ts": "2026-06-21T19:42:00+05:30", "user": "arjun", "channel": "platform", "text": "confirmations down again, mq1 came back after the reboot but the worker didn't"},
+  {"ts": "2026-06-21T22:40:00+05:30", "user": "maya", "channel": "platform", "text": "restarted kk-worker by hand, three hours of SMS lost. we need a runbook"},
+  {"ts": "2026-10-24T20:05:00+05:30", "user": "maya", "channel": "platform", "text": "checkout slow, evening peak, db1 cpu at 95%"},
+  {"ts": "2026-11-03T11:12:00+05:30", "user": "ravi", "channel": "platform", "text": "how long can checkout be down before we lose real money? nobody has ever written that down"}
+]

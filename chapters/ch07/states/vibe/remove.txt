@@ -1,0 +1,7 @@
+CLAUDE.md
+.claude
+.mcp.json
+modules/network
+network.tf
+docs/specs
+tests/root.tftest.hcl

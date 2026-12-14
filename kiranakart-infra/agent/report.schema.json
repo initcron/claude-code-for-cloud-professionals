@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": ["run_id", "drift", "cost", "lessons_suggested"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "drift": {"type": "array", "items": {
+      "type": "object",
+      "required": ["workspace", "resource", "change", "severity", "evidence"],
+      "properties": {
+        "severity": {"enum": ["info", "low", "high", "critical"]},
+        "evidence": {"type": "string"}
+      }}},
+    "cost": {"type": "array"},
+    "lessons_suggested": {"type": "array", "items": {"type": "string"}}
+  }
+}

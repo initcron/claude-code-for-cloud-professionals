@@ -1,0 +1,3 @@
+# crontab -l for user kk on app1 (exported for the assessment)
+0 7 * * * cd /opt/kk-core && ./venv/bin/python manage.py send_digest
+15 3 * * * /opt/kk/bin/reconcile_payments.sh >> /var/log/kk/reconcile.log 2>&1

@@ -1,0 +1,13 @@
+[Unit]
+Description=kk-core confirmation worker
+After=network.target
+
+[Service]
+User=kk
+WorkingDirectory=/opt/kk-core
+EnvironmentFile=/opt/kk-core/kk-core.env
+ExecStart=/opt/kk-core/venv/bin/python -c "from orders.queue import consume_confirmations; consume_confirmations(print)"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

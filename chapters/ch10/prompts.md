@@ -1,0 +1,32 @@
+# Chapter 10 prompts and data
+
+- `../../data/kiranakart-focus-12m.csv`: the synthetic FOCUS file (12 months, Dec 2025 to
+  Nov 2026, migration on 6 Oct 2026). Copied in unchanged; `gen_focus.py` made it.
+- `focus_totals.py`: reference totals to check a dashboard or workbook against. From the
+  build run: 12-month total 15,336.52 USD; November 2026 is 2,577.73 USD with 31.4% untagged,
+  which matches the chapter's "31% of November's spend had no team or service tag".
+- Skills: `cost-review` (new) and `plan-review` (with the Cost section) in the final repo.
+
+R10.1, billing profile, sandbox:
+> Using the billing profile, show cost by the team tag for the last 30 days. Report the untagged share and propose tags. Don't apply anything.
+
+R10.2: give Cowork exported Cost Explorer CSVs and ask for a workbook with one sheet per
+finding, the source query and visible formulas. Check totals against the export.
+
+R10.4: load the FOCUS CSV into a BigQuery sandbox, connect it to Claude Data and use
+Priya's prompt. That prompt was added to the chapter Doc in pass 2 and is not in the
+12 Dec markdown draft, so copy it from the Doc into this file before the run.
+
+R10.6, read-only, on a sandbox instance with a crontab and a listening service:
+> List everything that still depends on this instance: cron jobs, listening services, and connections in the last 30 days. Read only. Don't stop or change anything.
+
+R10.7 weekly cost watch (as printed):
+```markdown
+Weekly cost watch (read-only, billing profile):
+1. Spend last 7 days vs previous 7 days, by service and team tag. Explain any change over 15%.
+2. New untagged resources since last week.
+3. Status of each saving in the cost note: is the "after" number arriving as expected?
+4. Agent cost: Claude usage by team vs budget.
+5. Anything in a region or service we don't use: flag to security.
+Post a summary of no more than 10 lines to #platform-cost. Link the full table.
+```

@@ -1,0 +1,7 @@
+host,role,instance_type,vcpu,memory_gib,disk_gb,os,owner
+app1,web+worker,m5.xlarge,4,16,200,Ubuntu 18.04,platform
+app2,web,m5.xlarge,4,16,200,Ubuntu 18.04,platform
+app3,web,m5.xlarge,4,16,200,Ubuntu 18.04,platform
+mq1,rabbitmq,t3.large,2,8,100,Ubuntu 18.04,platform
+db1,mysql primary,r5.xlarge,4,32,500,Ubuntu 18.04,platform
+db2,mysql replica,r5.xlarge,4,32,500,Ubuntu 18.04,platform
