@@ -77,7 +77,7 @@ repo), the full final repo when neither exists; then `overlay/` (files added on 
 - Nothing installs by surprise: `cc.sh` blocks brew, npm, npx, pip, uvx, docker, kind and
   `claude mcp`, and loads no MCP servers (`--strict-mcp-config`) unless you set
   `CCBOOK_ALLOW_MCP=1`. The repo's `.mcp.json` is therefore inert in these runs.
-- Secrets in this repo are fake (`AKIAQ7FAKE3TEST7KEY2`, `dummy-value-for-test`) and the
+- Secrets in this repo are fake (`AKIAQ7FAKE3...`, `dummy-value-for-test`) and the
   account ID is always 111122223333.
 
 ## Verification status
@@ -86,7 +86,7 @@ repo), the full final repo when neither exists; then `overlay/` (files added on 
 |---|---|---|
 | Hooks (`tools/test-hooks.sh`) | 47 of 47 pass | macOS, BSD grep 2.6.0, Terraform 1.14.8 |
 | 2 | Verified, 14 December 2026 | Claude Code 2.1.332, claude-sonnet-5-5, Terraform 1.14.8, AWS provider 5.100.0 |
-| 1, 3 to 12 | Built and statically checked (see `MANIFEST.md`); Claude runs pending | |
+| 1, 3 to 12 | Local checks run, 14 December 2026: prompts, hooks, fixtures and offline tests. Steps that need a cloud account, a cluster, an MCP server or an install are still pending | Claude Code 2.1.332, claude-sonnet-5-5 |
 
 ## Licence
 

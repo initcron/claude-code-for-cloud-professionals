@@ -7,6 +7,7 @@ async def main():
     options = ClaudeAgentOptions(
         allowed_tools=["Read", "Grep", "Glob"],
         permission_mode="dontAsk",
+        model="sonnet",
         cwd="/work/kk-infra",
     )
     async for message in query(

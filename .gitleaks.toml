@@ -1,0 +1,9 @@
+# The chapter 5 sample folder carries one planted, fake AWS key so readers can test
+# their scanner. It is allowlisted here so a scan of the whole repo stays clean.
+# A scan of a scratch copy of that folder (the chapter 5 exercise) still finds it.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Planted fake key for the chapter 5 scanner exercise"
+paths = ['''chapters/ch05/states/kk-core/tree/ops/app1/kk-core\.env''']

@@ -2,6 +2,30 @@
 
 All notable changes to this repository are recorded here. Versions follow semantic versioning.
 
+## [0.2.0] - 2026-12-14
+
+First verification pass over all twelve chapters (Claude Code 2.1.332, claude-sonnet-5-5).
+
+### Fixed
+- ch08: the plan review gate read `.risk` at the top level of Claude Code's JSON output,
+  which is null, so a HIGH plan passed. It now reads `structured_output` and passes only
+  on LOW or MEDIUM, so a missing field or a failed run blocks too.
+- ch04 and ch11: hook scripts in the chapter state and the kk-baseline plugin were not
+  executable. A hook that is not executable fails open.
+- ch05: the planted fake key now has the shape gitleaks expects.
+- ch11: `strictKnownMarketplaces` uses source objects; the audit hook writes to
+  `$KK_AUDIT_LOG` or `.kk-audit/` in the project, never to `~/.claude`.
+- Deny rule for dotenv files now covers subfolders.
+- review-board skill reports a risk rating per pillar, never pass or fail.
+- ch09: posture seeds are plan only.
+- ch12: `minimal.py` names its model; the watchdog prompt points at the right lessons file.
+
+### Added
+- ch09: `k8s/fault-checkout.yaml`, a fault fixture for the kind variant of the incident run.
+- ch10: Priya's prompt and a read-only billing policy (`kk-agent-billing-policy.json`).
+- ch11: `managed-settings.book.json` and `managed-settings.sources.json`.
+- `.gitleaks.toml`: allowlists the one planted fake key so a whole-repo scan is clean.
+
 ## [0.1.0] - 2026-12-14
 
 First public version. Chapter 2 is verified against Claude Code 2.1.332 (claude-sonnet-5-5);

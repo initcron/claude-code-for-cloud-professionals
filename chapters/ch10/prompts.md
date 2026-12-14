@@ -13,9 +13,15 @@ R10.1, billing profile, sandbox:
 R10.2: give Cowork exported Cost Explorer CSVs and ask for a workbook with one sheet per
 finding, the source query and visible formulas. Check totals against the export.
 
-R10.4: load the FOCUS CSV into a BigQuery sandbox, connect it to Claude Data and use
-Priya's prompt. That prompt was added to the chapter Doc in pass 2 and is not in the
-12 Dec markdown draft, so copy it from the Doc into this file before the run.
+R10.4: load the FOCUS CSV into a BigQuery sandbox (dataset kk_focus, table focus_12m,
+schema auto-detect), connect it to Claude Data and use Priya's prompt (verbatim from the chapter):
+> Monthly cost by service and by team for the last twelve months, untagged spend as its own line, and NAT gateway data processing called out separately.
+
+Check query for the NAT chart (expect Oct 636.80, Nov 573.90; the file total is 15,336.52):
+```sql
+SELECT SUBSTR(CAST(BillingPeriodStart AS STRING),1,7) AS m, ROUND(SUM(BilledCost),2) AS nat_usd
+FROM kk_focus.focus_12m WHERE x_UsageType LIKE '%NatGateway%' GROUP BY m ORDER BY m
+```
 
 R10.6, read-only, on a sandbox instance with a crontab and a listening service:
 > List everything that still depends on this instance: cron jobs, listening services, and connections in the last 30 days. Read only. Don't stop or change anything.

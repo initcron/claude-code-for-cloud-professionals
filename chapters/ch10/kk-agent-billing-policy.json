@@ -1,0 +1,75 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CostExplorerAndAnomalyReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ce:Get*",
+        "ce:Describe*",
+        "ce:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BudgetsReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "budgets:ViewBudget"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PricingReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "pricing:DescribeServices",
+        "pricing:GetAttributeValues",
+        "pricing:GetProducts",
+        "pricing:ListPriceLists",
+        "pricing:GetPriceListFileUrl"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CurReportDefinitionsReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "cur:DescribeReportDefinitions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DataExportsReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-data-exports:GetExport",
+        "bcm-data-exports:GetExecution",
+        "bcm-data-exports:GetTable",
+        "bcm-data-exports:ListExports",
+        "bcm-data-exports:ListExecutions",
+        "bcm-data-exports:ListTables"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CurBucketListOnePrefix",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::REPLACE-WITH-CUR-BUCKET",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "cur/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "CurBucketReadOnePrefix",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::REPLACE-WITH-CUR-BUCKET/cur/*"
+    }
+  ]
+}
