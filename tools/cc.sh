@@ -36,7 +36,7 @@ mcp=(--strict-mcp-config --mcp-config '{"mcpServers":{}}')
 # project and local settings load. The settings built below also keep the user CLAUDE.md out
 # (it sits in an ancestor folder of the scratch area) and log every instruction file that
 # loads to $CCBOOK_IL_LOG. Set CCBOOK_SETTING_SOURCES=user,project,local to undo.
-exec claude --model sonnet --setting-sources "${CCBOOK_SETTING_SOURCES:-project,local}" --settings "$verify_settings" "${mcp[@]}" \
+exec claude --model sonnet --setting-sources "${CCBOOK_SETTING_SOURCES:-project,local}" --settings "$verify_settings" ${mcp[@]+"${mcp[@]}"} \
   --allowedTools "Skill" "Bash(terraform fmt *)" "Bash(terraform validate)" "Bash(terraform init -backend=false*)" \
   --disallowedTools "Bash(brew *)" "Bash(npm *)" "Bash(npx *)" "Bash(pip *)" "Bash(pip3 *)" "Bash(uvx *)" \
     "Bash(docker *)" "Bash(kind *)" "Bash(claude mcp *)" \
