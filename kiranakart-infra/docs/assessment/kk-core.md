@@ -23,7 +23,7 @@ dependencies and configuration sources, each with a file path and line number.
 |---|---|---|---|---|
 | Availability | Checkout survives one AZ failure | none yet | unverified | Ravi |
 | Recovery | RPO and RTO not agreed | none found | unverified | Ravi |
-| Performance | Evening peak about 3x daytime (placeholder) | nginx logs, ops/app1/ | inferred | Maya |
+| Performance | Evening peak about 3x daytime; festival peak around 10x (placeholder) | nginx logs, ops/app1/ | inferred | Maya |
 | Security | Card data stays with the payments provider | old audit PDF | sourced | Sana |
 | Compliance | Indian data protection law, payment card rules | none yet | unverified | Legal |
 | Operations | Platform team on call, no runbooks | Slack export | inferred | Maya |

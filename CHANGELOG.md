@@ -2,6 +2,11 @@
 
 All notable changes to this repository are recorded here. Versions follow semantic versioning.
 
+## [Unreleased]
+
+### Changed
+- `docs/assessment/kk-core.md`: the performance row names both peaks, about 3x in the evening and around 10x at festivals, to match Table 6.1.
+
 ## [0.3.1] - 2026-12-15
 
 AWS sandbox pass.
