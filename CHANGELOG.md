@@ -2,7 +2,9 @@
 
 All notable changes to this repository are recorded here. Versions follow semantic versioning.
 
-## [Unreleased]
+## [0.3.1] - 2026-12-15
+
+AWS sandbox pass.
 
 ### Fixed
 - `agent/watchdog.py`: the Bash guard now allows the read-only `aws ec2 describe-`, `aws s3api list-`/`get-` and `aws cloudtrail lookup-events` calls the posture checks make (with only `aws ce` allowed, the agent reported them as not run), and the PR stub skips `info` items.
