@@ -4,7 +4,12 @@ All notable changes to this repository are recorded here. Versions follow semant
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-16
+
+Final verification pass.
+
 ### Changed
+- ch11 `prompts.md`: records what the managed settings test covered and what it did not.
 - `docs/assessment/kk-core.md`: the performance row names both peaks, about 3x in the evening and around 10x at festivals, to match Table 6.1.
 
 ## [0.3.1] - 2026-12-15

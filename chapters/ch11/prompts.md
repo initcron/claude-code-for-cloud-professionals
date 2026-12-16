@@ -24,3 +24,11 @@ Source-object variants (added in the verification pass, current docs checked 14 
 - `managed-settings.book.json`: the chapter's JSON with the github source object and two extra deny rules.
 - The audit hook logs to `$KK_AUDIT_LOG`, else `<project>/.kk-audit/audit.jsonl`. It never writes to `~/.claude`.
 - Hook scripts must be executable (`chmod +x`); a hook that can't run is skipped, not a block.
+
+Tested 15 December 2026 (Claude Code 2.1.332) with a test copy of the file: the deny rules, the
+bypass lock and a `strictKnownMarketplaces` list with `directory` sources. `/status` showed
+`Enterprise managed settings (file)`; a command-line allow for `terraform apply` lost to the managed
+deny; the bypass flag was accepted and silently ignored; `claude plugin marketplace add` on
+`other-marketplace` failed with "is blocked by enterprise policy"; `kk-baseline` installed from
+`kirana-internal`. Not tested: the MCP allowlist and the telemetry `env` lines. Remove the file
+afterwards: it applies to every Claude Code session on the machine.
