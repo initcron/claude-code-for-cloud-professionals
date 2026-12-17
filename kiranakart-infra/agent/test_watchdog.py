@@ -44,6 +44,28 @@ def test_options_build():
     o = w.make_options()
     assert o.permission_mode == "dontAsk" and "Write" in o.disallowed_tools
 
+def test_schema_accepts_recommendation():
+    ok = copy.deepcopy(SAMPLE); ok["drift"][0]["recommend"] = "fix_reality"
+    w.validate(ok)
+    bad = copy.deepcopy(SAMPLE); bad["drift"][0]["recommend"] = "ignore"
+    try: w.validate(bad)
+    except jsonschema.ValidationError: return
+    raise AssertionError("unknown recommendation should fail")
+
+def test_pr_plan_one_per_real_drift_item():
+    r = copy.deepcopy(SAMPLE)
+    r["drift"] = [dict(r["drift"][0], recommend="fix_reality"),
+                  dict(r["drift"][0], severity="info", change="no drift")]
+    plans = w.pr_plans(r, owner="arjun-kk")
+    assert len(plans) == 1
+    p = plans[0]
+    assert p["draft"] and p["assignee"] == "arjun-kk"
+    assert p["branch"].startswith("watchdog/")
+    assert "fix_reality" in p["body"] and r["drift"][0]["evidence"] in p["body"]
+    assert p["path"].startswith("docs/drift/")
+    import re
+    assert re.fullmatch(r"[A-Za-z0-9._/-]+", p["branch"]), p["branch"]  # valid git ref
+
 if __name__ == "__main__":
     n = 0
     for name, fn in list(globals().items()):

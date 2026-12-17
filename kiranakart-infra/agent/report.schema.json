@@ -1,16 +1,56 @@
 {
   "type": "object",
-  "required": ["run_id", "drift", "cost", "lessons_suggested"],
+  "required": [
+    "run_id",
+    "drift",
+    "cost",
+    "lessons_suggested"
+  ],
   "properties": {
-    "run_id": {"type": "string"},
-    "drift": {"type": "array", "items": {
-      "type": "object",
-      "required": ["workspace", "resource", "change", "severity", "evidence"],
-      "properties": {
-        "severity": {"enum": ["info", "low", "high", "critical"]},
-        "evidence": {"type": "string"}
-      }}},
-    "cost": {"type": "array"},
-    "lessons_suggested": {"type": "array", "items": {"type": "string"}}
+    "run_id": {
+      "type": "string"
+    },
+    "drift": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "workspace",
+          "resource",
+          "change",
+          "severity",
+          "evidence"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "high",
+              "critical"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "recommend": {
+            "enum": [
+              "fix_code",
+              "fix_reality"
+            ],
+            "description": "fix_code: change the Terraform to match what is live. fix_reality: change what is live back to the code (apply through the pipeline)."
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "array"
+    },
+    "lessons_suggested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }

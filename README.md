@@ -22,7 +22,7 @@ account at all.
 
 ## Quick start
 
-You need Claude Code, Terraform 1.7 or later, git, jq and bash.
+You need Claude Code, Terraform 1.10 or later, git, jq and bash.
 
 ```bash
 git clone https://github.com/initcron/claude-code-for-cloud-professionals.git ~/ccbook

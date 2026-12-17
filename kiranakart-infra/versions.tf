@@ -1,12 +1,13 @@
 terraform {
-  required_version = ">= 1.7"
+  required_version = ">= 1.10"
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
   backend "s3" {
-    bucket = "kiranakart-tfstate"
-    key    = "prod/terraform.tfstate"
-    region = "ap-south-1"
+    bucket       = "kiranakart-tfstate"
+    key          = "kiranakart-infra/terraform.tfstate" # each workspace gets env:/<workspace>/ in front
+    region       = "ap-south-1"
+    use_lockfile = true # S3-native state locking (Terraform 1.10 or later)
   }
 }
 provider "aws" {
