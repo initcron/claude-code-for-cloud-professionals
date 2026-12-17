@@ -31,3 +31,13 @@ deny; the bypass flag was accepted and silently ignored; `claude plugin marketpl
 `other-marketplace` failed with "is blocked by enterprise policy"; `kk-baseline` installed from
 `kirana-internal`. Not tested: the MCP allowlist and the telemetry `env` lines. Remove the file
 afterwards: it applies to every Claude Code session on the machine.
+
+MCP allowlist and telemetry, tested 17 December 2026 (Claude Code 2.1.332) with
+`managed-settings.mcp-telemetry-test.json`: `allowManagedMcpServersOnly` with one allowed
+server, and telemetry printed to the console (`OTEL_*_EXPORTER=console`).
+- A project server not on the list vanished from `claude mcp list`; `claude mcp add` failed
+  with `Cannot add MCP server "forum2": not allowed by enterprise policy`.
+- The claude.ai connectors were blocked too: "claude.ai MCP servers blocked by enterprise
+  policy: claude.ai Google Docs, claude.ai Google Drive, ...". Allow-list any your teams use.
+- Telemetry metrics and events (session count, tokens, cost, active time, api_request,
+  user_prompt) carried `user.email` and `prompt_length`, but not the prompt text.

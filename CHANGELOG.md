@@ -4,6 +4,18 @@ All notable changes to this repository are recorded here. Versions follow semant
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-17
+
+### Added
+- Policy as code in the chapter 7 gate: `policy/kiranakart.rego` (CLAUDE.md house rules) with unit tests; the gate runs `conftest` when installed.
+- The watchdog opens real draft pull requests when `KK_PR_REPO` is set; the report gains a `recommend` field. Tested against a private repo.
+- `.terraform.lock.hcl` for kiranakart-infra; ch11 MCP allowlist and telemetry test file and results.
+
+### Changed
+- `modules/sqs` takes an optional `kms_key_alias`; the order events queue uses `alias/kk-data` (found by the new policy step).
+- S3 backend uses `use_lockfile` and a neutral key; Terraform 1.10 or later.
+- CI pins Claude Code 2.1.346 and Terraform 1.14.8; the pricing MCP server is pinned to 1.1.3.
+
 ## [0.4.0] - 2026-12-17
 
 Companion repo additions from the chapter evergreen pass, and a full check of the repo against the book.
