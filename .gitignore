@@ -8,3 +8,4 @@ tfplan
 .claude/settings.local.json
 __pycache__/
 .DS_Store
+!/kiranakart-infra/.terraform.lock.hcl
