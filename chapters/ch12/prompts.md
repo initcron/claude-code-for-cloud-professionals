@@ -33,3 +33,19 @@ and the `ClaudeAgentOptions` block, lives in one runnable file:
 runs end to end. Differences from the chapter's sketch: `cwd` comes from `KK_INFRA_DIR`
 (default `/work/kk-infra`), the prompt path is resolved next to the script, and an
 `output_format` asks for schema-shaped output.
+
+## Step 7: real draft pull requests
+
+`draft_prs()` prints the pull requests it would open unless `KK_PR_REPO` is set. With it set,
+the harness (plain Python, after the agent session) uses `gh` and its own GitHub login or
+`GH_TOKEN` to create a `watchdog/<run>-<n>` branch, add `docs/drift/<run>-<n>.md` and open a
+draft pull request for each drift item that is not `info`, assigned to `KK_PR_OWNER`. The
+report's `recommend` field (`fix_code` or `fix_reality`) goes into the description. The model
+never sees the token.
+
+```bash
+KK_PR_REPO=your-org/kk-infra KK_PR_OWNER=arjun python agent/watchdog.py --offline report.json
+```
+
+Tested 17 December 2026 against a private test repository: one high drift item and one info
+note gave one draft pull request, assigned, with the plan line and the recommendation.
