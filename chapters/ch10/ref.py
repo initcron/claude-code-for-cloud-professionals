@@ -58,7 +58,15 @@ cuts = {"old box off": app1 * FIX["old box off"], "NAT data processing cut": nat
         "log ingestion (debug to info)": line("2026-11", lambda r: r["ResourceId"] == "kk-prod-logs" and "DataProcessing" in r["x_UsageType"]) * FIX["log ingestion (debug to info)"],
         "log storage (30-day retention)": line("2026-11", lambda r: r["ResourceId"] == "kk-prod-logs" and "Storage" in r["x_UsageType"]) * FIX["log storage (30-day retention)"],
         "Fargate right-sized": fg * FIX["Fargate right-sized"]}
+# The VPC endpoints that cut NAT data processing cost money too (AWS Pricing API, Asia Pacific
+# (Mumbai), checked 17 Dec 2026): interface endpoints $0.013 an hour per AZ plus $0.01 per GB.
+# Three interface endpoints (ecr.api, ecr.dkr, logs) in three AZs for 730 hours; S3 uses the free
+# gateway endpoint. Worst case: all moved traffic is charged at the interface rate.
+NAT_PER_GB, EP_HOUR, EP_PER_GB = 0.056, 0.013, 0.01
+moved_gb = nat_d / NAT_PER_GB * FIX["NAT data processing cut"]
+cuts["VPC endpoints (hours, 3 x 3 AZs)"] = -(3 * 3 * 730 * EP_HOUR)
+cuts["VPC endpoints (data processed)"] = -(moved_gb * EP_PER_GB)
 print("post-fix run rate (Nov lines, fixes at stated rates):")
-for k, v in cuts.items(): print(f"  {k:34} -{v:8.2f}  (rate {FIX[k]:.0%})")
+for k, v in cuts.items(): print(f"  {k:34} {-v:+9.2f}" + (f"  (rate {FIX[k]:.0%})" if k in FIX else "  (added cost)"))
 after = N - sum(cuts.values())
 print(f"  November {N:.2f} - savings {sum(cuts.values()):.2f} = {after:.2f}; vs Sep {S:.2f}: {after / S - 1:+.1%}; vs Nov {after / N - 1:+.1%}")

@@ -82,10 +82,11 @@ The check query in prompts.md filters on `%NatGateway%`, so it returns the "Both
 | Old box still running as rollback target; "This saves $12 a day" | i-0kkold-app1: 12.096 a day, 362.88 in November |
 | 31% of November's spend untagged | 31.4% |
 
-## R10.9 "6% less than the box did": arithmetic (option chosen: no December rows)
+## R10.9 "about the same as the box did": arithmetic (option chosen: no December rows)
 
 The file stops on 30 Nov 2026, so the fixes are not in it. The post-fix run rate is computed from the November lines,
-each fix applied at a stated rate (the rates are assumptions, written in `ref.py`):
+each fix applied at a stated rate (the rates are assumptions, written in `ref.py`), and the VPC endpoints' own cost
+added back (AWS Pricing API, Asia Pacific (Mumbai), 17 Dec 2026: $0.013 an hour per endpoint per AZ, $0.01 per GB):
 
 | Fix | November line | Rate | Saving |
 |---|---|---|---|
@@ -94,8 +95,10 @@ each fix applied at a stated rate (the rates are assumptions, written in `ref.py
 | Log level to info (kk-prod-logs ingestion) | 132.42 | 45% | 59.59 |
 | Log retention 30 days (kk-prod-logs storage) | 20.49 | 60% | 12.29 |
 | Fargate right-sized | 1,567.70 | 36% | 564.37 |
-| Total | | | 1,125.20 |
+| VPC endpoints, hours (ecr.api, ecr.dkr, logs; 3 AZs; 730 h) | | | -85.41 |
+| VPC endpoints, data (2,251 GB moved; worst case all interface) | | | -22.51 |
+| Total | | | 1,017.27 |
 
-3,539.19 - 1,125.20 = 2,414.00 a month. Against September (2,565.02): -5.9%, so "6% less than the box did".
-Against November: -31.8%. NAT data processing is "down by more than half" (60%). The 36% Fargate cut is what the
-chapter's 25% average CPU supports.
+3,539.19 - 1,017.27 = 2,521.92 a month. Against September (2,565.02): -1.7%, so "about the same as the box did".
+Against November: -28.7%. NAT data processing is "down by more than half" (60%), but the endpoints take back
+$107.92 of the $126.06, a net $18.14. The 36% Fargate cut is what the chapter's 25% average CPU supports.
