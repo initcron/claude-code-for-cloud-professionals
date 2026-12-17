@@ -3,7 +3,8 @@
 # Written for the companion repo from chapter 7: "The Chapter 4 Stop hook grows
 # into a gate that refuses done until every check in Table 7.2, except the real
 # plan, passes." Runs only when .tf files changed. Same loop guard as Hook 3.
-# A missing tool (tflint, checkov) is reported on stderr and skipped, not failed.
+# Order: fmt, validate, tflint, checkov, policy (conftest), terraform test.
+# A missing tool (tflint, checkov, conftest) is reported on stderr and skipped, not failed.
 set -uo pipefail
 input=$(cat)
 [ "$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)" = "true" ] && exit 0
@@ -23,6 +24,9 @@ if command -v checkov >/dev/null; then
     out=$(checkov -d "$d" --framework terraform --compact --quiet 2>&1) || note "checkov $d: $out"
   done
 else echo "harness-gate: checkov not installed, skipped" >&2; fi
+if command -v conftest >/dev/null && [ -d policy ]; then
+  out=$(conftest test --parser hcl2 -p policy --no-color *.tf 2>&1) || note "conftest (policy/): $out"
+else echo "harness-gate: conftest or policy/ missing, skipped" >&2; fi
 for t in . modules/*; do
   [ -d "$t/tests" ] || continue
   out=$(cd "$t" && terraform test -no-color 2>&1) || note "terraform test in $t: $(printf '%s\n' "$out" | tail -15)"

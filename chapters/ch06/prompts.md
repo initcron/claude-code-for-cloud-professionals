@@ -43,5 +43,5 @@ CALM (R6.12): `npm install -g @finos/calm-cli` only after Gourav's yes.
 The six pillar reviewers, including `wa-reliability`, are in
 `../../kiranakart-infra/.claude/agents/wa-*.md`. All six share one shape: read-only tools
 (`Read`, `Grep`) plus the AWS Knowledge MCP server, one pillar each, a cited finding with a
-risk level and one improvement, and no softening for cost. They set `model: sonnet`, the
-model our runs used. To make the panel cheaper, set `model: haiku` in each file.
+risk level and one improvement, and no softening for cost. They set `model: sonnet`, as the chapter says. To make the panel cheaper, set `model: haiku`
+in each file and check the findings still cite the pillar guidance.

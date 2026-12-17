@@ -15,6 +15,11 @@ variable "max_receive_count" {
   type        = number
   default     = 5
 }
+variable "kms_key_alias" {
+  description = "KMS alias for SSE-KMS (confidential and restricted data use alias/kk-data); null keeps SQS-managed encryption"
+  type        = string
+  default     = null
+}
 variable "tags" {
   description = "Owner, CostCentre, DataClass"
   type        = map(string)
@@ -22,12 +27,14 @@ variable "tags" {
 resource "aws_sqs_queue" "dlq" {
   name                      = "${var.name}-dlq"
   message_retention_seconds = 1209600
-  sqs_managed_sse_enabled   = true
+  sqs_managed_sse_enabled   = var.kms_key_alias == null ? true : null
+  kms_master_key_id         = var.kms_key_alias
   tags                      = var.tags
 }
 resource "aws_sqs_queue" "this" {
   name                    = var.name
-  sqs_managed_sse_enabled = true
+  sqs_managed_sse_enabled = var.kms_key_alias == null ? true : null
+  kms_master_key_id       = var.kms_key_alias
   redrive_policy = jsonencode({
     deadLetterTargetArn = aws_sqs_queue.dlq.arn
     maxReceiveCount     = var.max_receive_count
