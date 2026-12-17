@@ -4,6 +4,11 @@ All notable changes to this repository are recorded here. Versions follow semant
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-17
+
+### Changed
+- ch10 `ref.py` and `reference-totals.md`: the post-fix total now counts the VPC endpoints' own cost (three interface endpoints in three AZs, Mumbai prices from the AWS Pricing API). The new platform comes to about $2,522 a month, about the same as the old box ($2,565), not 6% less.
+
 ## [0.4.1] - 2026-12-17
 
 ### Added
