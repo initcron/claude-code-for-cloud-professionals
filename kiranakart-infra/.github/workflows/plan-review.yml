@@ -19,16 +19,16 @@ jobs:
       contents: read
       id-token: write   # OIDC, no stored AWS keys
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: arn:aws:iam::111122223333:role/kk-ci-plan
           aws-region: ap-south-1
       - run: terraform init -input=false
       - run: terraform plan -input=false -var region=ap-south-1 -var env=staging -out=tfplan
       - run: terraform show -json tfplan > plan.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plan
           path: plan.json
@@ -39,8 +39,8 @@ jobs:
     permissions:
       contents: read     # no id-token: the Claude step gets no AWS role at all
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: plan
       - run: npm install -g @anthropic-ai/claude-code
@@ -71,7 +71,7 @@ jobs:
         # LOW or MEDIUM, so a missing field or a failed run blocks too.
         run: |
           jq -e '.structured_output.risk == "LOW" or .structured_output.risk == "MEDIUM"' review.json || { echo "High-risk plan, or no review result: human review required"; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: review

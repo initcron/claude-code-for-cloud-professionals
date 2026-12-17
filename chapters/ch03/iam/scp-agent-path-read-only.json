@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AgentPathIsReadOnly",
+      "Effect": "Deny",
+      "NotAction": [
+        "ec2:Describe*",
+        "ecs:Describe*",
+        "ecs:List*",
+        "elasticloadbalancing:Describe*",
+        "rds:Describe*",
+        "s3:Get*",
+        "s3:List*",
+        "logs:Describe*",
+        "logs:Get*",
+        "logs:FilterLogEvents",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*",
+        "iam:Get*",
+        "iam:List*",
+        "ce:Get*",
+        "cloudtrail:LookupEvents",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "Bool": { "aws:ViaAWSMCPService": "true" }
+      }
+    }
+  ]
+}

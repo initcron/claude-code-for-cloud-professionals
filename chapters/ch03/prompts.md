@@ -1,10 +1,13 @@
 # Chapter 3 prompts and commands
 
 Files here: `aws-config-agent-profile.ini` (R3.3, placeholders: account 111122223333,
-start URL kiranakart.awsapps.com), `scp-agent-path-readonly.json` (V3.5; NotAction now
-includes cloudtrail:LookupEvents), `sandbox-settings.json` (R3.6; the masking keys are
-not in the chapter yet, so this is only the sandbox and network part as printed),
-`sandbox-test-bucket.tf` (R3.7, applied by Gourav's own profile, never by Claude).
+start URL kiranakart.awsapps.com); `iam/scp-agent-path-read-only.json`, the SCP that denies
+everything but named reads on the AWS MCP path (IAM Access Analyzer: no findings as SCP or
+identity policy, 17 Dec 2026; IAM rejects a `*:Describe*` style service wildcard, so each
+service is listed); `sandbox/credential-masking.settings.json`, the sandbox with network
+allowlist and the three AWS variables masked (tested 15 Dec 2026: the agent saw a 47-character
+placeholder, not the real 40-character key); `sandbox-test-bucket.tf` (R3.7, applied by
+Gourav's own profile, never by Claude).
 Every item below needs the AWS sandbox and Gourav's yes.
 
 Start Claude with the badge (R3.4, Step 2):
@@ -24,14 +27,17 @@ Step 5, outside Claude, with the human profile (R3.10):
 
 ```bash
 aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=Username,AttributeValue=<your-session-name> \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=CreateBucket \
   --max-results 20 --profile kk-admin
 ```
+
+Look up one event name at a time and keep the rows whose role ARN contains KKAgentReadOnly.
 
 Try it in ten minutes (R3.14), no cloud calls:
 
 ```bash
-env | grep -i -E 'aws|azure|google|token|secret|key' | wc -l   # count only; the chapter prints the list
+env | cut -d= -f1 | grep -i -E 'aws|azure|google|token|secret|key'   # names only, count them; cut keeps values off screen
 ls ~/.aws ~/.kube ~/.config/gcloud 2>/dev/null
+grep -c aws_access_key_id ~/.aws/credentials   # count only, never prints keys
 claude mcp list
 ```

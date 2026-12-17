@@ -4,8 +4,8 @@
 # Tests two sets:
 #   fixed    kiranakart-infra/.claude/hooks (the companion repo versions)
 #   printed  chapters/ch04/as-printed (the chapter's hooks exactly as printed)
-# For printed hooks the expected codes encode the known bugs, so a pass on a line
-# marked BUG means "the bug is still there, as documented in MANIFEST".
+# Since 17 Dec 2026 the chapter prints the fixed hooks, so both sets expect the same
+# codes. (Earlier drafts printed buggy versions; see MANIFEST and CHANGELOG 0.4.0.)
 set -u
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 F="$root/kiranakart-infra/.claude/hooks"; P="$root/chapters/ch04/as-printed"
@@ -28,7 +28,7 @@ pre() { # pre <set> <dir> <hook> <want> <note> <command> ; env: TF_WORKSPACE, FA
 A=block-apply-outside-dev.sh; K=block-kubectl-delete-prod.sh
 for set in printed fixed; do
   d=$P; [ $set = fixed ] && d=$F
-  bugA=$([ $set = printed ] && echo 2 || echo 0)
+  bugA=0
   export TF_WORKSPACE=prod
   pre $set $d $A 2 "" 'terraform apply'
   pre $set $d $A 2 "" 'sh -c "terraform apply -auto-approve"'
@@ -37,13 +37,13 @@ for set in printed fixed; do
   pre $set $d $A 2 "" 'terraform destroy'
   pre $set $d $A 0 MISS 'make ship'
   pre $set $d $A 0 "" 'terraform plan'
-  pre $set $d $A $bugA "$([ $set = printed ] && echo BUG)" 'git commit -m "docs: explain terraform apply"'
-  pre $set $d $A $bugA "$([ $set = printed ] && echo BUG)" "git commit -m 'why we never terraform destroy'"
+  pre $set $d $A $bugA "" 'git commit -m "docs: explain terraform apply"'
+  pre $set $d $A $bugA "" "git commit -m 'why we never terraform destroy'"
   pre $set $d $A 2 "" 'git commit -m "wip" && terraform apply -auto-approve'
   export TF_WORKSPACE=dev
   pre $set $d $A 0 "" 'terraform apply'
   unset TF_WORKSPACE
-  bugK=$([ $set = printed ] && echo 0 || echo 2)
+  bugK=2
   export FAKE_KUBE_CTX=kind-prod
   pre $set $d $K 2 "" 'kubectl delete namespace test'
   pre $set $d $K 2 "" 'kubectl cordon node-1'
@@ -51,8 +51,8 @@ for set in printed fixed; do
   export FAKE_KUBE_CTX=kind-dev
   pre $set $d $K 0 "" 'kubectl delete namespace test'
   pre $set $d $K 0 "" 'kubectl get pods -l app=delete'
-  pre $set $d $K $bugK "$([ $set = printed ] && echo BUG)" 'kubectl delete namespace test --context=kind-prod'
-  pre $set $d $K $bugK "$([ $set = printed ] && echo BUG)" 'kubectl --context kind-prod drain node-1'
+  pre $set $d $K $bugK "" 'kubectl delete namespace test --context=kind-prod'
+  pre $set $d $K $bugK "" 'kubectl --context kind-prod drain node-1'
   unset FAKE_KUBE_CTX
 done
 
@@ -70,9 +70,9 @@ if command -v terraform >/dev/null; then
     stop $set $d $V 0 "" '{"stop_hook_active":false}' 'clean tree'
     ( cd "$r" && sed -i.bak 's/type = string/type = strin/' main.tf && rm -f main.tf.bak )
     stop $set $d $V 2 "" '{"stop_hook_active":false}' 'broken tracked main.tf'
-    stop $set $d $V $([ $set = printed ] && echo 2 || echo 0) "$([ $set = printed ] && echo BUG)" '{"stop_hook_active":true}' 'broken, stop_hook_active=true (loop guard)'
+    stop $set $d $V 0 "" '{"stop_hook_active":true}' 'broken, stop_hook_active=true (loop guard)'
     ( cd "$r" && git checkout -q -- main.tf && printf 'output "y" {\n  value = undefined_thing\n}\n' > broken.tf )
-    stop $set $d $V $([ $set = printed ] && echo 0 || echo 2) "$([ $set = printed ] && echo BUG)" '{"stop_hook_active":false}' 'new untracked broken.tf'
+    stop $set $d $V 2 "" '{"stop_hook_active":false}' 'new untracked broken.tf'
     ( cd "$r" && rm -f broken.tf )
   done
   G=harness-gate.sh

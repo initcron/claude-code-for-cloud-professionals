@@ -109,9 +109,9 @@ describes the file but does not print it, so the smallest real version was writt
 - Not testable here: R2.3, S2.4, S2.9, R2.10, R2.11, R2.15, R2.16 (need Claude or a yes).
 
 ### ch03 (R3.3 to R3.10, R3.14, V3.5)
-- `aws-config-agent-profile.ini` (R3.3, printed), `scp-agent-path-readonly.json` (V3.5,
-  printed plus LookupEvents), `sandbox-settings.json` (R3.6, printed; masking keys not in
-  the chapter yet), `sandbox-test-bucket.tf` (R3.7, written for the test; applied only by
+- `aws-config-agent-profile.ini` (R3.3, printed), `iam/scp-agent-path-read-only.json`
+  (per-service read list; Access Analyzer clean), `sandbox/credential-masking.settings.json`
+  (masking, tested), `sandbox-test-bucket.tf` (R3.7, written for the test; applied only by
   Gourav's own profile), `prompts.md` (R3.4, R3.8 to R3.10, R3.14).
 - Checked: JSON parses; the bucket file validates and is fmt clean.
 - Not testable here: everything that needs the sandbox account.
@@ -135,16 +135,19 @@ describes the file but does not print it, so the smallest real version was writt
   3:15 cron calling `/opt/kk/bin/reconcile_payments.sh` (R5.6), `/etc/hosts` pin for
   `api.payments.example` to 203.0.113.47 (R5.6), FAKE key `AKIAQ7FAKE3...` (R5.7).
 - `states/cowork-sample/tree/`: three CSVs and a text stand-in for the PDF (R5.8); db1 is
-  r5.xlarge in one CSV and r5.2xlarge in the invoice export.
+  r5.xlarge in one CSV and r5.2xlarge in the invoice export, at exactly double db2 (450.44 vs 225.22).
+  `kk-core/tree/README.md` is eleven lines, line 3 "TODO: write this properly".
 - `slack-export-platform.json` (R5.10), `prompts.md` (R5.1, R5.3 to R5.6). The
   `cloud-research` skill is in the final repo (R5.3).
 - Checked: Python compiles; the key matches the gitleaks AWS pattern by regex. gitleaks is
   not installed here and checkov's secrets scan returned nothing offline, so R5.7 is untested.
 
+- ch02: `kiranakart-infra/docs/evidence-register.md` (Table 2.4 entries).
+
 ### ch06 (R6.1, R6.7 to R6.12)
 - State `kiranakart-infra` without `docs/adr/ADR-001.md` (R6.8). In the final repo:
   `docs/assessment/kk-core.md` (SAMPLE, written for the test, R6.1), `docs/adr/ADR-001.md`
-  (printed), skills `sparring-partner` and `threat-model` (printed), `client` and
+  (printed, dated 2026-10-02 as in the chapter), skills `sparring-partner` and `threat-model` (printed), `client` and
   `review-board` (written for the test), `.claude/agents/wa-reliability.md` (printed) and
   five more pillars copied from it (written for the test) (R6.7, R6.9, R6.10),
   `docs/diagrams/kk-option-b.py` (printed, R6.11).
@@ -180,12 +183,16 @@ describes the file but does not print it, so the smallest real version was writt
   section), `.claude/approvals.yml` (printed).
 - `prompts.md` (R8.1 to R8.4).
 - Checked: plan generated twice identically; workflow parses; checkov github_actions clean.
-- Not run: the workflow, the Claude step, R8.3, R8.4. Action tags still need SHA pins.
+- `.claude/skills/rollout-rules` (the five printed rules); `chapters/ch08/expiry-report.sh`
+  (usage names itself); `chapters/ch08/smoke/` (test written by Claude from
+  `docs/smoke-contract.md`, compile-checked only, never run against a live stack).
+- plan-review.yml: all five third-party actions are pinned to full commit SHAs (tag in a comment).
+- Not run: the workflow, the Claude step, R8.3 (smoke tests), R8.4.
 
 ### ch09 (R9.1, R9.2, R9.5, R9.6)
 - `posture-seeds/main.tf` (R9.5, written for the test, never applied),
   `k8s/readonly-no-secrets.yaml` (R9.2, written for the test), `incident-log-example.md`
-  (printed log), skills `investigate` and `posture-review` (printed; posture-review has the
+  (printed log, equal to the chapter), CORS seed allows GET, PUT, POST, DELETE, skills `investigate` (with the intrusion branch) and `posture-review` (printed; posture-review has the
   ch10 line) in the final repo, `prompts.md`.
 - Checked: seeds validate; checkov catches 3 of 4; the ClusterRole has no secrets rule.
 - Not testable here: everything that needs the sandbox, kind or Remote Control.
@@ -200,14 +207,14 @@ describes the file but does not print it, so the smallest real version was writt
 
 ### ch11 (R11.1, R11.2)
 - `managed-settings.json` (printed, R11.1), `kirana-internal/` marketplace with
-  `kk-baseline` (evidence skill, apply hook, test audit hook; written for the test, R11.2),
+  `kk-baseline` (the three ch4 hooks from `.claude/hooks`, test audit hook, evidence and cloud-research skills, read-only AWS MCP config `.mcp.json` written for the test), `kk-platform` and `kk-design` (skills and WA agents copied from `kiranakart-infra`; Table 11.1),
   `other-marketplace/` (the one to block), `pull_request_template.md` (printed), `prompts.md`.
 - Checked: all JSON parses; hook scripts pass `bash -n`.
 - Not testable here: managed settings and plugin installs on a test Mac.
 
 ### ch12 (R12.1, R12.2)
-- `kiranakart-infra/agent/`: `minimal.py` (printed), `watchdog.py` (printed options and
-  guard plus test glue), `report.schema.json` (printed), `sample-report.json`,
+- `kiranakart-infra/agent/`: `minimal.py` (printed exactly, header comments aside), `watchdog.py` (printed options, model
+  `claude-sonnet-5-5`, and guard plus test glue), `report.schema.json` (printed), `sample-report.json`,
   `test_watchdog.py`, `watchdog/prompt.md` (written for the test), `watchdog/lessons.md`.
 - `chapters/ch12/drift-sample/staging.json`: real offline plan showing a hand-added
   tcp/22 rule as drift (R12.2).

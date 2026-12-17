@@ -5,8 +5,23 @@
     {
       "name": "kk-baseline",
       "source": "./plugins/kk-baseline",
-      "description": "Chapter 4 guardrail hook, an audit hook and the evidence skill (minimal test version)",
-      "version": "0.1.0"
+      "description": "Chapter 4 hooks, audit hook, evidence skill, cloud-research skill, read-only AWS MCP config. Owner: Arjun. Installed on every machine.",
+      "version": "0.2.0",
+      "author": { "name": "Arjun" }
+    },
+    {
+      "name": "kk-platform",
+      "source": "./plugins/kk-platform",
+      "description": "iac-security, plan-review, investigate, posture-review, cost-review, WA panel subagents, Terraform MCP config. Owner: Maya. For platform, SRE and security.",
+      "version": "0.1.0",
+      "author": { "name": "Maya" }
+    },
+    {
+      "name": "kk-design",
+      "source": "./plugins/kk-design",
+      "description": "threat-model, client, sparring-partner, review-board skills. Owner: Vikram. For anyone doing design work.",
+      "version": "0.1.0",
+      "author": { "name": "Vikram" }
     }
   ]
 }

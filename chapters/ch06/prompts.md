@@ -11,7 +11,7 @@ Options (R6.1), plan mode:
 ```text
 Read docs/assessment/kk-core.md, including the requirements table and open questions.
 Propose three architectures for moving kk-core to AWS that a reasonable architect
-could defend. They must differ in kind, not just in instance sizes. For the containers option, use Aurora MySQL and SQS, which the team already runs.
+could defend. They must differ in kind, not just in instance sizes.
 For each:
 - one paragraph on the shape
 - which requirements it meets well, and which it meets badly
@@ -37,3 +37,11 @@ pillar subagents in parallel." Needs the AWS Knowledge MCP server (Gourav's yes)
 Diagram (R6.11): `pip install diagrams` needs Graphviz; ask first. Source:
 `docs/diagrams/kk-option-b.py`.
 CALM (R6.12): `npm install -g @finos/calm-cli` only after Gourav's yes.
+
+## The Well-Architected panel (chapter 6)
+
+The six pillar reviewers, including `wa-reliability`, are in
+`../../kiranakart-infra/.claude/agents/wa-*.md`. All six share one shape: read-only tools
+(`Read`, `Grep`) plus the AWS Knowledge MCP server, one pillar each, a cited finding with a
+risk level and one improvement, and no softening for cost. They set `model: sonnet`, the
+model our runs used. To make the panel cheaper, set `model: haiku` in each file.

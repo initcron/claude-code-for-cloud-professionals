@@ -23,3 +23,13 @@ python3 agent/minimal.py
 R12.2 offline part: `python3 agent/watchdog.py --offline agent/sample-report.json`.
 R12.2 live part: `KK_INFRA_DIR=$PWD python3 agent/watchdog.py ../drift-sample/staging.json`
 (copy `drift-sample/staging.json` into the repo first, since the agent's cwd is the repo).
+
+## The watchdog's options (chapter 12, "Act")
+
+The chapter describes the Act edge in plain words. The full code, with the Bash guard hook
+and the `ClaudeAgentOptions` block, lives in one runnable file:
+`../../kiranakart-infra/agent/watchdog.py` (`READ_ONLY_TOOLS`, `bash_guard` and
+`make_options()`). It is kept in the same file as the rest of the program so the example
+runs end to end. Differences from the chapter's sketch: `cwd` comes from `KK_INFRA_DIR`
+(default `/work/kk-infra`), the prompt path is resolved next to the script, and an
+`output_format` asks for schema-shaped output.

@@ -42,7 +42,7 @@ resource "aws_s3_bucket_public_access_block" "seed_public" {
 resource "aws_s3_bucket_cors_configuration" "seed_public" {
   bucket = aws_s3_bucket.seed_public.id
   cors_rule {
-    allowed_methods = ["GET", "PUT"]
+    allowed_methods = ["GET", "PUT", "POST", "DELETE"]
     allowed_origins = ["*"]
     allowed_headers = ["*"]
   }

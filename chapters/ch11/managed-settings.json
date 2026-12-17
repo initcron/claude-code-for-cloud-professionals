@@ -1,34 +1,34 @@
 {
   "permissions": {
     "deny": [
-      "Read(**/.env*)",
+      "Read(//**/.env*)",
       "Read(~/.aws/credentials)",
+      "Read(//**/*.pem)",
       "Bash(terraform apply*)",
       "Bash(terraform destroy*)",
+      "Bash(aws * delete-*)",
       "Bash(kubectl delete*)"
     ],
     "disableBypassPermissionsMode": "disable"
   },
   "allowManagedPermissionRulesOnly": false,
   "strictKnownMarketplaces": [
-    {
-      "source": "github",
-      "repo": "kiranakart/claude-plugins"
-    }
+    { "source": "github", "repo": "kiranakart/claude-plugins" }
   ],
+  "extraKnownMarketplaces": {
+    "kirana-internal": { "source": { "source": "github", "repo": "kiranakart/claude-plugins" } }
+  },
+  "enabledPlugins": { "kk-baseline@kirana-internal": true },
+  "allowManagedMcpServersOnly": true,
   "allowedMcpServers": [
-    {
-      "serverName": "aws-readonly"
-    },
-    {
-      "serverName": "terraform"
-    },
-    {
-      "serverName": "grafana"
-    }
+    { "serverName": "aws-readonly" },
+    { "serverName": "terraform" },
+    { "serverName": "grafana" }
   ],
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_LOGS_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel.internal.kiranakart.example"
   }
 }

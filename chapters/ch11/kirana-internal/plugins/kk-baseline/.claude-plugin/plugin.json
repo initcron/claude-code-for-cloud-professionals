@@ -1,5 +1,8 @@
 {
   "name": "kk-baseline",
-  "version": "0.1.0",
-  "description": "KiranaKart baseline: guardrail hook, audit hook, evidence skill. Written for the companion repo (R11.2)."
+  "version": "0.2.0",
+  "description": "KiranaKart baseline: the three Chapter 4 hooks, an audit hook, the evidence and cloud-research skills and a read-only AWS MCP config. Owner: Arjun. Written for the companion repo (Table 11.1, R11.2).",
+  "author": {
+    "name": "Arjun"
+  }
 }

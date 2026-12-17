@@ -4,6 +4,14 @@ Starting state: `states/kiranakart-infra/tree` (the "before" repo the chapter de
 NAT per AZ, the Diwali load-test box, 200 GB gp2 volumes, a log group with no retention).
 Chapter 1 has no open markers; the ch01 run sheet uses this folder.
 
+Get a working copy of the day-one repo (a fresh git repo, outside the clone):
+
+```bash
+git clone https://github.com/initcron/claude-code-for-cloud-professionals.git ~/ccbook
+~/ccbook/tools/new-scratch.sh ch01      # makes ~/ccbook-verify/ch01/kiranakart-infra
+cd ~/ccbook-verify/ch01
+```
+
 Hide credentials first (the chapter's lines are in `tools/safe-env.sh`), then:
 
 ```bash

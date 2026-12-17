@@ -23,6 +23,6 @@ Example output:
 
 | Resource | Change | Monthly delta | Source |
 |---|---|---|---|
-| aws_nat_gateway.private_b | create | +$32 + data processing | AWS Pricing API, ap-south-1 |
+| aws_nat_gateway.private_b | create | +$41 + data processing | AWS Pricing API, ap-south-1 |
 | aws_cloudwatch_log_group.orders | retention 0 -> 30 days | storage saving, size-dependent | AWS Pricing API |
 Flag: new NAT gateway. Check whether a VPC endpoint covers this traffic.

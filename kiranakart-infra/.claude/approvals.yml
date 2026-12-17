@@ -1,7 +1,14 @@
-# .claude/approvals.yml (illustrative)
+# .claude/approvals.yml (chapter 8)
+version: 1
 rules:
-  - match: { paths: ["docs/**", "*.md"] }
-    allow_claude_approval: true
-  - match: { paths: ["modules/**", "envs/**", ".github/workflows/**", ".claude/**"] }
-    allow_claude_approval: false
-    require_human_reviewers: 1
+  - purpose: "Docs can go through on Claude's approval."
+    paths: ["docs/**", "**/*.md"]
+    verdict: { claude: approves, seats: 0 }
+  - purpose: "Infrastructure, the pipeline and Claude's own config need a human who is not the author."
+    paths: ["modules/**", "envs/**", ".github/workflows/**", ".claude/**"]
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
+  # Companion repo addition: every changed file needs a rule, or nobody is asked to
+  # review it. This catches root Terraform files, agent/, tests/ and anything new.
+  - purpose: "Everything else gets the same review as infrastructure."
+    paths: ["**", "!docs/**", "!**/*.md"]
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }

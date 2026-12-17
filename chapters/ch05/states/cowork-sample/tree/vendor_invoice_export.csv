@@ -3,5 +3,5 @@ invoice_month,line_item,host,instance_type,hours,amount_usd
 2026-10,EC2 On-Demand,app2,m5.xlarge,744,142.85
 2026-10,EC2 On-Demand,app3,m5.xlarge,744,142.85
 2026-10,EC2 On-Demand,mq1,t3.large,744,66.96
-2026-10,EC2 On-Demand,db1,r5.2xlarge,744,450.43
+2026-10,EC2 On-Demand,db1,r5.2xlarge,744,450.44
 2026-10,EC2 On-Demand,db2,r5.xlarge,744,225.22

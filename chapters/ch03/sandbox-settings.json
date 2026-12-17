@@ -1,8 +1,0 @@
-{
-  "sandbox": {
-    "enabled": true,
-    "network": {
-      "allowedDomains": ["*.amazonaws.com"]
-    }
-  }
-}

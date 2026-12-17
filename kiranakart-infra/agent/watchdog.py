@@ -38,7 +38,7 @@ def make_options():
         setting_sources=["project"],
         max_turns=40,
         max_budget_usd=2.00,
-        model="sonnet",
+        model="claude-sonnet-5-5",
         cwd=REPO,
         # Companion repo addition: ask the CLI for schema-shaped output.
         output_format={"type": "json_schema", "schema": REPORT_SCHEMA},

@@ -1,0 +1,8 @@
+{
+  "name": "kk-design",
+  "version": "0.1.0",
+  "description": "KiranaKart design toolkit: threat-model, client, sparring-partner and review-board skills. Owner: Vikram. Written for the companion repo (Table 11.1).",
+  "author": {
+    "name": "Vikram"
+  }
+}

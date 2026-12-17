@@ -4,6 +4,32 @@ All notable changes to this repository are recorded here. Versions follow semant
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+Companion repo additions from the chapter evergreen pass, and a full check of the repo against the book.
+
+### Added
+- ch01 `install-commands.md` and `.claude/settings.json` (plan mode by default); setup steps for a working copy of the day-one repo in `prompts.md`.
+- ch02 `mcp/terraform-mcp.sh` and `mcp/google-developer-knowledge.sh` (the key comes from an environment variable).
+- ch03 `sandbox/credential-masking.settings.json` (tested 15 Dec 2026).
+- ch05 `teach-install.md` with the exact npx line used in testing.
+- ch06 `calm/commands.md`.
+- ch08 `ci/plan-review.sh`, `.claude/approvals.yml`, `expiry-report.sh` (run against a sandbox on 17 Dec 2026), `smoke/` (compile-checked only), and the `rollout-rules` skill.
+- ch11 the full plugin set from Table 11.1: kk-baseline (three chapter 4 hooks, audit hook, evidence and cloud-research skills, read-only AWS MCP config), kk-platform and kk-design; `claude plugin validate` passes.
+- `docs/evidence-register.md` (Table 2.4).
+
+### Changed
+- ch03 SCP moved to `iam/scp-agent-path-read-only.json` and rewritten as a per-service list of reads: IAM Access Analyzer rejects `*:Describe*`, `*:Get*` and `*:List*` (a wildcard can't stand in for the service name). The new policy has no findings.
+- `.claude/approvals.yml` now uses the documented format (version 1, purpose, paths, verdict) and adds a catch-all rule, so root Terraform files, `agent/` and `tests/` can't merge unreviewed.
+- ch11 `managed-settings.json` is the chapter's full file (adds the marketplace registration and the baseline plugin); `managed-settings.book.json` removed.
+- ch04 `as-printed/` now holds the hooks the chapter prints (the fixed versions); `tools/test-hooks.sh` expects the same results for both sets.
+- The CI workflow pins every action to a commit SHA, as chapter 8 advises.
+- The watchdog names its model in full (`claude-sonnet-5-5`); `minimal.py` matches the printed program.
+- Matched to the book: ch03 CloudTrail and audit commands, ch04 state deny rule, ch05 sample README and invoice, ch06 ADR-001 date and options prompt, ch07 iac-security IAM note, ch09 incident log, CORS seed and the investigate skill's intrusion branch, ch10 plan-review example.
+
+### Removed
+- ch03 `sandbox-settings.json` (it masked nothing; replaced by the masking settings file).
+
 ## [0.3.2] - 2026-12-16
 
 Final verification pass.

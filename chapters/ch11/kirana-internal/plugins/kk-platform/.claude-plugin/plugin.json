@@ -1,0 +1,8 @@
+{
+  "name": "kk-platform",
+  "version": "0.1.0",
+  "description": "KiranaKart platform toolkit: iac-security, plan-review, investigate, posture-review and cost-review skills, the Well-Architected panel subagents and the Terraform MCP config. Owner: Maya. Written for the companion repo (Table 11.1).",
+  "author": {
+    "name": "Maya"
+  }
+}
